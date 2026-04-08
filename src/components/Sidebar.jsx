@@ -19,7 +19,7 @@ const Sidebar = () => {
           <Link key={index} href={item.href}>
           <div
             
-            className={`${pathname === item.href ? "bg-[#0000F5] text-white" : `bg-white ${item.textColor}`} flex items-center px-4 gap-3 w-69.25 h-13.5 rounded-[99px]`}
+            className={`${pathname === item.href ? "bg-[#0000F5] text-white" : `bg-white ${item.textColor}`} flex items-center px-4 ${item.extraClass} gap-3 w-69.25 h-13.5 rounded-[99px]`}
           >
             <Icons icon={item.icon}  pathClass={pathname === item.href ? "stroke-[#fcfcfc] " : ""}/>
             <p
