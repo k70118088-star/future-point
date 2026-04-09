@@ -1,13 +1,18 @@
+"use client";
 import { students } from "@/utils/helper";
 import Image from "next/image";
 import Icons from "./Icons";
+import { useRouter } from "next/navigation";
+
 
 const Cards = () => {
+  const router = useRouter();
   return (
     <div className="flex gap-6 flex-wrap justify-center sm:justify-start">
       {students.map((student) => (
         <div
           key={student.id}
+          onClick={() => router.push(`/dashboard/performance?id=${student.id}`)}
           className="flex flex-col sm:flex-row group transition-all duration-300 ease-in items-center sm:items-start gap-5 sm:gap-7.5 p-5 rounded-2xl hover:shadow-[0px_0px_30.4px_0px_#034D9024] border border-[#02066F33] shadow-sm max-w-123 w-full bg-[#FCFCFC]"
         >
           <Image
@@ -15,7 +20,7 @@ const Cards = () => {
             alt={student.name}
             width={226}
             height={218}
-            className="rounded-lg group-hover:scale-105 group-hover:transition-all group-hover:duration-700 group-hover:ease-in-out w-56.5 h-54.5 object-cover"
+            className="rounded-lg group-hover:scale-105 group-hover:transition-all group-hover:duration-700 group-hover:ease-in-out min-w-56.5 h-54.5 object-cover"
           />
 
           {/* Content */}
